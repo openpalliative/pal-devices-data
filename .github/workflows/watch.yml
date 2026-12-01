@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { persist-credentials: "${{ vars.WATCH_FACTS_PUSH == 'true' }}" }
-      - uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with: { version: "0.11.7", enable-cache: false }
       - run: uv sync --frozen --all-groups
       - run: uv run python -m pipeline.watch
@@ -26,7 +26,7 @@ jobs:
         run: sh scripts/watch-apply facts
       - id: facts
         if: vars.WATCH_FACTS_PUSH != 'true'
-        uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1 # v8.1.1
+        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
         with:
           branch: watch/nkmi-facts
           title: "data: снимок справочника НКМИ"
@@ -48,7 +48,7 @@ jobs:
           gh pr merge "$PR" --repo "$GITHUB_REPOSITORY" --auto --squash || echo "Автослияние выключено, PR со снимком ждёт человека"
       - run: uv run python -m pipeline.watch --apply-proposals _reports/watch.json
       - id: names
-        uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1 # v8.1.1
+        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
         with:
           branch: watch/nkmi-names
           title: "data: новые имена видов в справочнике НКМИ"
